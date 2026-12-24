@@ -1,0 +1,546 @@
+Received: from VE1P191MB0989.EURP191.PROD.OUTLOOK.COM (::1) by
+ AM9P191MB1825.EURP191.PROD.OUTLOOK.COM with HTTPS; Fri, 18 Dec 2026 12:45:18
+ +0000
+Received: from MR1P264CA0065.FRAP264.PROD.OUTLOOK.COM (2603:10a6:501:3e::24)
+ by VE1P191MB0989.EURP191.PROD.OUTLOOK.COM (2603:10a6:800:167::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 12:45:03 +0000
+Received: from MAD0EPF000008B6.eurprd04.prod.outlook.com
+ (2603:10a6:501:3e:cafe::7) by MR1P264CA0065.outlook.office365.com
+ (2603:10a6:501:3e::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 12:45:02 +0000
+Received: from MRWPR03CU001.outbound.protection.outlook.com
+ (2a01:111:f403:c207::3) by MAD0EPF000008B6.mail.protection.outlook.com
+ (2603:10b6:140::18a) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6 via Frontend Transport; Fri, 18
+ Dec 2026 12:45:00 +0000
+Received: from AM8P191MB1249.EURP191.PROD.OUTLOOK.COM (2603:10a6:20b:1e4::8)
+ by CPHP191MB776625.EURP191.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 18 Dec
+ 2026 12:44:58 +0000
+Received: from AM8P191MB1249.EURP191.PROD.OUTLOOK.COM
+ ([fe80::ebcc:f017:b64e:889e]) by AM8P191MB1249.EURP191.PROD.OUTLOOK.COM
+ ([fe80::ebcc:f017:b64e:889e%5]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 12:44:58 +0000
+From: ines MHAYA <ines.mhaya@Esprit.tn>
+To: Esprit2627-4Fintech1 <Esprit2627-4Fintech1@Esprit.tn>,
+	Esprit2627-4Fintech2 <Esprit2627-4Fintech2@Esprit.tn>
+Subject:
+	=?Windows-1252?Q?Structure_de_la_pr=E9sentation_=96_Soutenance_finale_(Ex?=
+ =?Windows-1252?Q?amen)?=
+Thread-Topic:
+	=?Windows-1252?Q?Structure_de_la_pr=E9sentation_=96_Soutenance_finale_(Ex?=
+ =?Windows-1252?Q?amen)?=
+Thread-Index: AQHdjuRLGcbbQC4Ez0WyuXawY964og==
+Date: Fri, 18 Dec 2026 12:44:58 +0000
+Message-ID:
+	<AM8P191MB124920774E776B1141E12112845C2@AM8P191MB1249.EURP191.PROD.OUTLOOK.COM>
+Accept-Language: fr-FR, en-US
+Content-Language: fr-FR
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-AuthSource:
+	MAD0EPF000008B6.eurprd04.prod.outlook.com
+X-MS-Has-Attach:
+X-MS-Exchange-Organization-Network-Message-Id:
+	ffc57470-35d7-455a-c22e-08df5d04bb17
+X-MS-Exchange-Organization-SCL: -1
+X-MS-TNEF-Correlator:
+X-MS-Exchange-Organization-RecordReviewCfmType: 0
+msip_labels:
+x-ms-publictraffictype: Email
+received-spf: Pass (protection.outlook.com: domain of Esprit.tn designates
+ 2a01:111:f403:c207::3 as permitted sender) receiver=protection.outlook.com;
+ client-ip=2a01:111:f403:c207::3;
+ helo=MRWPR03CU001.outbound.protection.outlook.com; pr=C
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944610083)(920097)(930201)(20251009284)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?Windows-1252?Q?+alKt8dPuV8OTJqju5VQS4pEITpGGTIOQo75Frg3Jfc3lVQ3OKNMP/hF?=
+ =?Windows-1252?Q?BLN0fSBOoIMCasJIMPJ31RmmRt9YZuBIULvbmhankm4COn6YCQv+CrPW?=
+ =?Windows-1252?Q?W0IblhJ2kMmtWS9hJtjaX/VwrtAXwmE0vryUYFl3SIQMDSvNnFQ3z6hM?=
+ =?Windows-1252?Q?k6VVEfRyupJu9tjRWmT9567zj6xpuwIfoBugN5aBRmXmHQekF/meqMRd?=
+ =?Windows-1252?Q?e84gqBfd3yKSWB/UqB5528QWL6Zu6PiAsGtc0kLeJf09VfWLVL8dRX80?=
+ =?Windows-1252?Q?szuj9w0/UTh7YwFBPovapa/+RHzjWPzg7MxGG1gh0CFOcSHm3b19tcIq?=
+ =?Windows-1252?Q?wEGAjbhMNUqQo1Ocbsk3N0RWs+Succck4DDy3LC3tEtp8dR3l4dnYM90?=
+ =?Windows-1252?Q?4X8vl+uNZsKyP+xEefST2x/YhsaWfOPggs5e4DaGZCZw7rlrE2IdjblO?=
+ =?Windows-1252?Q?lamsGKVJTFnRF6V3jZKMHfpacpp4e0ENMd5lCuFoqpRRXFzV8gXIUano?=
+ =?Windows-1252?Q?rrXWPZs3dc0JWe2D53ARulGcyVdPVVNdCYfvM640nVvOxsuN2j4SWLVf?=
+ =?Windows-1252?Q?9XeJlTe1YARqqiE8e92lqr0EWyv+vsBgHHiDZuQHMMF4rL1PNlOs/FxG?=
+ =?Windows-1252?Q?DXs+6PrmjBlGuJRnHUc8yRIvNYeB5/Gm3tTIasjvzoxURIdMIlItMhFV?=
+ =?Windows-1252?Q?roreQmBzIaZe0FjHmaKpfcQrwWzJvh1gP3TF+Ea/PsqJe5fNdkmTx3+Y?=
+ =?Windows-1252?Q?selSgcdrrplmk+2TTTTpJEoRuhIrZGNGkLylGXwJkUKAFqDDiri7f/Hy?=
+ =?Windows-1252?Q?cN9EQU//bWeL5ngEDEtAvsJ1JHpjT8pCF+4L/kY+MjFunvEOkCHkNV/v?=
+ =?Windows-1252?Q?ZRPa9iJrOWxqi8w3RufKTy6qWHoAAvCLBt9JUd9M+tj5rTWW766jvtRB?=
+ =?Windows-1252?Q?nxc9HN153iwigUFgXmyVwF37YXUVKSxggQnqRLd8hoAnzwTbVootGgv0?=
+ =?Windows-1252?Q?uR5M8+tUISZxrOs1H7Z+1nmst7iw82Bduf6FzDcvxAx5c83gW1gEyqkZ?=
+ =?Windows-1252?Q?JMz3CNV1y7u2WIKAmha6mOhhVNueVqWvb9kifyi6DOJAjaYI6G/Lm11u?=
+ =?Windows-1252?Q?ThaxjLHjWMmVSJ1JjUdOXXyC5n6C75kaKU1uGr/3xxYyNqkjt4HUlqy1?=
+ =?Windows-1252?Q?dO7HMBcsnISzZt628+q4FPTMyVUxcix7rw3KYfvQdb8iagEOEj7uzFpN?=
+ =?Windows-1252?Q?sJi0Bdj+2E5BXOg/9QmiWPoIdZuIqsrJxRczy3CTggx6uwxibYMn1+YO?=
+ =?Windows-1252?Q?D8i+Wb1R6rcr9LnYyrmcRVzwGU6gylVvWY0snKlnk645reAJG49e6J19?=
+ =?Windows-1252?Q?LQj1hjhZM8WeN3EXaVoY7usgHEF6NOy05W6AegP1tI/1/xHQhGAKurGW?=
+ =?Windows-1252?Q?oZ6Psw6266FMYp5M3mMbld0EWRThNjX5tVmC38PvZ66q2UjketFDdwIa?=
+ =?Windows-1252?Q?Qg+FT0JPZMZAd1uFgHBJR+Zrq6SdvqHzGUgdttcLXkZPoNH4kqEzuxBP?=
+ =?Windows-1252?Q?wYjC90IDVL625UFm5epLBWJQ3UBZFTX6hI4D1GjXWcpZMTR/lpmfasN1?=
+ =?Windows-1252?Q?nyn+K1ansJP2LXSAUzQl/ss1YMN64PCrNTbsLK6/nJfYVc0aowM+tthA?=
+ =?Windows-1252?Q?OVtqXznQUgOKceYsS0FL7ox+GxA/Hj7jvF46qHgX4VMuKDKW3UQWbcb/?=
+ =?Windows-1252?Q?jAS7QD8MMealwUOmJ5FM26lyvrpo8XvRIYPSZahRx/pUxC3Ek5fr6C0G?=
+ =?Windows-1252?Q?l6cNLJsxmGcd6LHOU9RNENMJAi+WJdGRSNlLPdbo+BwPA7PL?=
+Content-Type: multipart/alternative;
+	boundary="_000_AM8P191MB124920774E776B1141E12112845C2AM8P191MB1249EURP_"
+MIME-Version: 1.0
+
+--_000_AM8P191MB124920774E776B1141E12112845C2AM8P191MB1249EURP_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+Bonjour chers =E9tudiants,
+
+Voici la structure de la pr=E9sentation relative =E0 la soutenance finale (=
+examen) :
+La pr=E9sentation devra suivre la structure ci-dessous :
+Partie 1 : Pr=E9sentation du probl=E8me et de la solution
+
+  *
+Accroche et identit=E9 de la marque : pr=E9senter la marque, son nom et son=
+ logo au niveau de la page de garde.
+  *
+Probl=E8me identifi=E9 : mettre en =E9vidence le besoin auquel le projet ch=
+erche =E0 r=E9pondre.
+  *
+Pr=E9sentation de la solution : illustrer la solution propos=E9e =E0 traver=
+s une maquette ou un prototype.
+  *
+Valeur ajout=E9e : expliquer clairement ce qui distingue la solution et les=
+ b=E9n=E9fices qu'elle apporte =E0 la cible.
+
+Partie 2 : Lean Canvas
+Pr=E9senter le Lean Canvas du projet en mettant en =E9vidence les principal=
+es composantes du mod=E8le =E9conomique.
+Partie 3 : Strat=E9gie marketing digitale
+Pr=E9senter la strat=E9gie marketing digitale =E9labor=E9e pour chacun des =
+trois objectifs : Attirer, Convertir et Fid=E9liser.
+Pour chaque objectif, vous devez pr=E9senter les =E9l=E9ments suivants :
+
+  1.
+D=E9finition de l'objectif strat=E9gique selon les crit=E8res SMART.
+  2.
+Description pr=E9cise de la cible (Buyer Persona), en vous appuyant notamme=
+nt sur les r=E9sultats de votre carte d'empathie.
+  3.
+Pr=E9sentation du parcours client (Customer Journey) correspondant =E0 l'ob=
+jectif vis=E9.
+  4.
+Pr=E9sentation des leviers et outils digitaux mobilis=E9s, en justifiant le=
+ choix de chacun d'entre eux au regard de l'objectif strat=E9gique et de la=
+ cible.
+  5.
+Pr=E9sentation du contenu cr=E9=E9 =E0 l'aide de l'IA :
+     *
+Cr=E9er un contenu coh=E9rent avec l'objectif strat=E9gique poursuivi.
+     *
+Pr=E9ciser l'outil d'intelligence artificielle utilis=E9.
+     *
+Pr=E9senter le prompt utilis=E9 pour g=E9n=E9rer le contenu.
+     *
+Pr=E9senter le contenu effectivement produit.
+     *
+Justifier le choix du format et du contenu au regard de l'objectif vis=E9 e=
+t de la cible.
+  6.
+Pr=E9sentation d'un tableau de synth=E8se permettant de v=E9rifier la coh=
+=E9rence de l'ensemble des choix strat=E9giques. Ce tableau devra comporter=
+ les =E9l=E9ments suivants :
+
+Objectif strat=E9gique
+Buyer Persona
+Leviers
+Contenu cr=E9=E9
+KPIs
+Attirer
+Convertir
+Fid=E9liser
+
+Conclusion
+Terminez votre pr=E9sentation par :
+
+  *
+Le message central de votre marque, formul=E9 en une phrase forte et m=E9mo=
+rable.
+  *
+La prochaine action attendue de votre cible (Call To Action).
+
+Par ailleurs, chaque groupe aura 10 minutes pour pr=E9senter son travail. L=
+a langue de la pr=E9sentation est le Fran=E7ais. Tous les membres du groupe=
+ doivent participer =E0 la pr=E9sentation car il y a une note individuelle =
+bas=E9e sur des questions de cours et une note de groupe. Tout retard est s=
+anctionn=E9 le jour de la validation donc essayez d'=EAtre =E0 l'heure.
+
+NB : Les pr=E9sentations doivent =EAtre envoy=E9es par mail avant 12h de la=
+ soutenance.
+Bon travail =E0 toutes et =E0 tous, et bonne pr=E9paration pour cette soute=
+nance finale !
+In=E8s Mhaya, PhD in Marketing
+Head of Executive MBA Department
+Head of the RDI MAINTEAM'
+
+--_000_AM8P191MB124920774E776B1141E12112845C2AM8P191MB1249EURP_
+Content-Type: text/html; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div class=3D"elementToProof" style=3D"direction: ltr; text-align: left; te=
+xt-indent: 0px; background-color: rgb(255, 255, 255); margin: 0px; font-fam=
+ily: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sa=
+ns-serif; font-size: 12pt; color: rgb(36, 36, 36);">
+<span class=3D"spanWithBackgroundColor" style=3D"background-color: white;">=
+Bonjour chers =E9tudiants,&nbsp;</span></div>
+<div class=3D"elementToProof" style=3D"direction: ltr; text-align: left; te=
+xt-indent: 0px; background-color: white; margin: 0px; font-family: Aptos, A=
+ptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; fon=
+t-size: 12pt; color: rgb(36, 36, 36);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"direction: ltr; text-align: left; te=
+xt-indent: 0px; background-color: white; margin: 0px; font-family: Aptos, A=
+ptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; fon=
+t-size: 12pt; color: rgb(36, 36, 36);">
+Voici la&nbsp;structure de&nbsp;la pr=E9sentation relative =E0 la soutenanc=
+e finale (examen) :&nbsp;</div>
+<div class=3D"elementToProof" style=3D"margin-top: 1em; margin-bottom: 1em;=
+ font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helv=
+etica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+La pr=E9sentation devra suivre la structure ci-dessous :</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+<b>Partie 1 : Pr=E9sentation du probl=E8me et de la solution</b></div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; color: r=
+gb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Accroche et identit=E9 de la marque : <span style=3D"font-weight: normal;">=
+pr=E9senter la marque, son nom et son logo au niveau de la page de garde.&n=
+bsp;</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Probl=E8me identifi=E9 : <span style=3D"font-weight: normal;">mettre en =E9=
+vidence le besoin auquel le projet cherche =E0 r=E9pondre.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Pr=E9sentation de la solution : <span style=3D"font-weight: normal;">illust=
+rer la solution propos=E9e =E0 travers une maquette ou un prototype.</span>=
+</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Valeur ajout=E9e : <span style=3D"font-weight: normal;">expliquer clairemen=
+t ce qui distingue la solution et les b=E9n=E9fices qu'elle apporte =E0 la =
+cible.</span></div>
+</li></ul>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+<b>Partie 2 : Lean Canvas</b></div>
+<div class=3D"elementToProof" style=3D"margin-top: 1em; margin-bottom: 1em;=
+ font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helv=
+etica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Pr=E9senter le Lean Canvas du projet en mettant en =E9vidence les principal=
+es composantes du mod=E8le =E9conomique.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+<b>Partie 3 : Strat=E9gie marketing digitale</b></div>
+<div class=3D"elementToProof" style=3D"margin-top: 1em; margin-bottom: 1em;=
+ font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helv=
+etica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Pr=E9senter la strat=E9gie marketing digitale =E9labor=E9e pour chacun des =
+trois objectifs : Attirer, Convertir et Fid=E9liser.</div>
+<div class=3D"elementToProof" style=3D"margin-top: 1em; margin-bottom: 1em;=
+ font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helv=
+etica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Pour <b><u>chaque objectif</u>,</b> vous devez pr=E9senter les =E9l=E9ments=
+ suivants <b>
+:</b></div>
+<ol start=3D"1">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; color: r=
+gb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+D=E9finition de l'objectif strat=E9gique <span style=3D"font-weight: normal=
+;">selon les crit=E8res SMART.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Description pr=E9cise de la cible (Buyer Persona),<span style=3D"font-weigh=
+t: normal;"> en vous appuyant notamment sur les r=E9sultats de votre carte =
+d'empathie.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Pr=E9sentation du parcours client (Customer Journey) <span style=3D"font-we=
+ight: normal;">
+correspondant =E0 l'objectif vis=E9.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Pr=E9sentation des leviers et outils digitaux mobilis=E9s, <span style=3D"f=
+ont-weight: normal;">
+en justifiant le choix de chacun d'entre eux au regard de l'objectif strat=
+=E9gique et de la cible.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Pr=E9sentation du contenu cr=E9=E9 =E0 l'aide de l'IA :</div>
+</li><ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; color: r=
+gb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+<span style=3D"font-weight: normal;">Cr=E9er un contenu coh=E9rent avec l'o=
+bjectif strat=E9gique poursuivi.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+<span style=3D"font-weight: normal;">Pr=E9ciser l'outil d'intelligence arti=
+ficielle utilis=E9.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+<span style=3D"font-weight: normal;">Pr=E9senter le prompt utilis=E9 pour g=
+=E9n=E9rer le contenu.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+<span style=3D"font-weight: normal;">Pr=E9senter le contenu effectivement p=
+roduit.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+<span style=3D"font-weight: normal;">Justifier le choix du format et du con=
+tenu au regard de l'objectif vis=E9 et de la cible.</span></div>
+</li></ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; color: r=
+gb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Pr=E9sentation d'un tableau de synth=E8se <span style=3D"font-weight: norma=
+l;">permettant de v=E9rifier la coh=E9rence de l'ensemble des choix strat=
+=E9giques. Ce tableau devra comporter les =E9l=E9ments suivants :</span></d=
+iv>
+</li></ol>
+<table id=3D"table_0">
+<tbody>
+<tr>
+<th data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+<div class=3D"skipProofing" style=3D"font-family: Aptos, Aptos_EmbeddedFont=
+, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; col=
+or: rgb(0, 0, 0);">
+Objectif strat=E9gique</div>
+</th>
+<th data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+<div class=3D"skipProofing" style=3D"font-family: Aptos, Aptos_EmbeddedFont=
+, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; col=
+or: rgb(0, 0, 0);">
+Buyer Persona</div>
+</th>
+<th data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+Leviers&nbsp;</div>
+</th>
+<th data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+<div class=3D"skipProofing" style=3D"font-family: Aptos, Aptos_EmbeddedFont=
+, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; col=
+or: rgb(0, 0, 0);">
+Contenu cr=E9=E9</div>
+</th>
+<th data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+KPIs&nbsp; &nbsp;</div>
+</th>
+</tr>
+<tr>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+<div class=3D"skipProofing" style=3D"font-family: Aptos, Aptos_EmbeddedFont=
+, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; col=
+or: rgb(0, 0, 0);">
+<b>Attirer</b></div>
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+</tr>
+<tr>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+<div class=3D"skipProofing" style=3D"font-family: Aptos, Aptos_EmbeddedFont=
+, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; col=
+or: rgb(0, 0, 0);">
+<b>Convertir</b></div>
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+</tr>
+<tr>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+<div class=3D"skipProofing" style=3D"font-family: Aptos, Aptos_EmbeddedFont=
+, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; col=
+or: rgb(0, 0, 0);">
+<b>Fid=E9liser</b></div>
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+<td data-editing-info=3D"{&quot;borderOverride&quot;:true}" style=3D"border=
+-width: 1.333px; border-style: solid; border-color: currentcolor;">
+</td>
+</tr>
+</tbody>
+</table>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+<b><br>
+</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+<b>Conclusion</b></div>
+<div class=3D"elementToProof" style=3D"margin-top: 1em; margin-bottom: 1em;=
+ font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helv=
+etica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Terminez votre pr=E9sentation par :</div>
+<ul>
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; color: r=
+gb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+Le message central de votre marque,<span style=3D"font-weight: normal;"> fo=
+rmul=E9 en une phrase forte et m=E9morable.</span></div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; col=
+or: rgb(0, 0, 0);">
+<div class=3D"elementToProof" role=3D"presentation" style=3D"margin-top: 1e=
+m; margin-bottom: 1em;">
+La prochaine action attendue de votre cible (<i>Call To Action</i>).</div>
+</li></ul>
+<div class=3D"elementToProof" style=3D"direction: ltr; text-align: left; te=
+xt-indent: 0px; margin: 0px; font-family: Aptos, Aptos_EmbeddedFont, Aptos_=
+MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(=
+36, 36, 36);">
+Par ailleurs, chaque groupe aura<b>&nbsp;10 minutes</b>&nbsp;pour pr=E9sent=
+er son travail. La&nbsp;langue de&nbsp;la pr=E9sentation&nbsp;est le<b>&nbs=
+p;Fran=E7ais.</b>&nbsp;<b>Tous les membres du groupe</b>&nbsp;doivent parti=
+ciper =E0 la pr=E9sentation&nbsp;car il y a une
+<b>note individuelle bas=E9e sur des questions de&nbsp;cours </b>et <b>une =
+note de&nbsp;groupe.</b>&nbsp;Tout<b>&nbsp;retard est sanctionn=E9
+</b>le jour de&nbsp;la&nbsp;validation&nbsp;donc essayez d'=EAtre =E0 l'heu=
+re.&nbsp;</div>
+<div class=3D"elementToProof" style=3D"direction: ltr; text-align: left; te=
+xt-indent: 0px; margin: 0px; font-family: Aptos, Aptos_EmbeddedFont, Aptos_=
+MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(=
+36, 36, 36);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"direction: ltr; text-align: left; te=
+xt-indent: 0px; margin: 0px; font-family: Aptos, Aptos_EmbeddedFont, Aptos_=
+MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(=
+36, 36, 36);">
+<b><u>NB :</u>&nbsp;Les pr=E9sentations doivent =EAtre envoy=E9es par mail =
+avant 12h </b>de la&nbsp;soutenance.&nbsp;</div>
+<div class=3D"elementToProof" style=3D"margin-top: 1em; margin-bottom: 1em;=
+ font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helv=
+etica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Bon travail =E0 toutes et =E0 tous, et bonne pr=E9paration pour cette soute=
+nance finale !</div>
+<div id=3D"Signature" class=3D"elementToProof" data-signature-name=3D"Dr. I=
+n=E8s Mhaya">
+<div class=3D"elementToProof" style=3D"font-family: Cambria, Georgia, serif=
+; font-size: 12pt; color: rgb(0, 0, 0);">
+In=E8s Mhaya, PhD in Marketing</div>
+<div class=3D"elementToProof" style=3D"font-family: Cambria, Georgia, serif=
+; font-size: 12pt; color: rgb(0, 0, 0);">
+Head of Executive MBA Department&nbsp;</div>
+<div class=3D"elementToProof" style=3D"font-family: Cambria, Georgia, serif=
+; font-size: 12pt; color: rgb(0, 0, 0);">
+Head of the RDI MAINTEAM'&nbsp;<br>
+</div>
+</div>
+</body>
+</html>
+
+--_000_AM8P191MB124920774E776B1141E12112845C2AM8P191MB1249EURP_--
