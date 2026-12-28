@@ -5,6 +5,7 @@ import { FICTION, PEOPLE } from '../ui/Shell.jsx'
 
 const DOORS = [
   { role: 'medecin', title: 'Professionnel de santé', text: 'Chercher un patient et demander l’accès à son dossier.' },
+  { role: 'hopital', title: 'Établissement', text: 'Suivre les accès de tout l’hôpital et vérifier ceux qui ont été ouverts sans code.' },
   { role: 'patiente', title: 'Patient', text: 'Lire ses documents et décider qui peut les consulter.' },
 ]
 

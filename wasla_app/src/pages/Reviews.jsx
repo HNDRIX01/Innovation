@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { DOCTOR, EXAMPLES } from '../fixtures.js'
+import { HOSPITAL } from '../hospital.js'
 import { capital, stamp } from '../format.js'
 import { dispatch, useNow, useStore } from '../store.js'
 import { Button, Empty } from '../ui/bits.jsx'
 import { PageHead } from '../ui/Shell.jsx'
-import { REVIEW } from './Ledger.jsx'
+import { reviewLabel } from './Ledger.jsx'
 
 function Answer({ eventId }) {
   const [text, setText] = useState('')
@@ -29,7 +30,7 @@ function Answer({ eventId }) {
 function Review({ review, event, now }) {
   return (
     <section className={review.status === 'requested' ? 'focus focus-amber review' : 'focus review'} aria-labelledby={`review-${event.id}`}>
-      <div className="section-head"><h2 id={`review-${event.id}`}>Fatma B., {stamp(event.openedAt, now)}</h2><b className={`review-status review-${review.status}`}>{REVIEW[review.status]}</b></div>
+      <div className="section-head"><h2 id={`review-${event.id}`}>Fatma B., {stamp(event.openedAt, now)}</h2><b className={`review-status review-${review.verdict ?? review.status}`}>{reviewLabel(review)}</b></div>
       <dl className="facts">
         <div><dt>Motif</dt><dd>{event.purpose}</dd></div>
         <div><dt>Justification</dt><dd>{event.justification}</dd></div>
@@ -39,13 +40,19 @@ function Review({ review, event, now }) {
       {review.status === 'requested' && (
         <>
           <blockquote>
-            <p>Bonjour {DOCTOR.name}, pouvez-vous préciser pourquoi la patiente ne pouvait pas donner de code, et ce que vous avez consulté ?</p>
-            <footer>Vérification des accès, {DOCTOR.institution} (simulé). {capital(stamp(review.requestedAt, now))}.</footer>
+            <p>{review.question ?? `Bonjour ${DOCTOR.name}, pouvez-vous préciser pourquoi la patiente ne pouvait pas donner de code, et ce que vous avez consulté ?`}</p>
+            <footer>{review.askedBy ? HOSPITAL.office : 'Vérification des accès'}, {DOCTOR.institution}{review.askedBy ? '' : ' (simulé)'}. {capital(stamp(review.requestedAt, now))}.</footer>
           </blockquote>
           <Answer eventId={event.id} />
         </>
       )}
-      {review.status === 'answered' && <blockquote><p>{review.answer}</p><footer>{DOCTOR.name}, {stamp(review.answeredAt, now)}.</footer></blockquote>}
+      {review.answer && <blockquote><p>{review.answer}</p><footer>{DOCTOR.name}, {stamp(review.answeredAt, now)}.</footer></blockquote>}
+      {review.status === 'closed' && (
+        <blockquote>
+          <p>{review.verdict === 'justified' ? 'L’accès est classé comme justifié.' : 'L’accès est classé comme non justifié.'} {review.comment}</p>
+          <footer>{HOSPITAL.office}, {DOCTOR.institution}. {capital(stamp(review.closedAt, now))}.</footer>
+        </blockquote>
+      )}
     </section>
   )
 }

@@ -6,6 +6,9 @@ import { Landmark, Logo, RouteDrawing } from '../ui/Art.jsx'
 import { AccessKind, Button } from '../ui/bits.jsx'
 import { FICTION } from '../ui/Shell.jsx'
 import { ROUTE } from '../ui/thread.js'
+import { Facade } from '../ui/Facade.jsx'
+import { dayIndex, hospitalLog, onDay } from '../hospital.js'
+import { initialState } from '../rules.js'
 import { Booking } from './Booking.jsx'
 import { Allergy, Brief, Journey } from './RecordParts.jsx'
 
@@ -16,10 +19,12 @@ const CAPTIONS = [
   ['Tunis', 'Aujourd’hui', 'Urgences, CHU de Tunis'],
 ]
 
+const FIRST_DAY = onDay(hospitalLog(initialState(), START), dayIndex(START))
+
 export function Landing() {
   const { booking } = useStore()
   const [asking, setAsking] = useState(false)
-  const explore = () => { dispatch({ type: 'SIGN_IN', role: 'medecin' }); navigate('/medecin') }
+  const enter = (role) => { dispatch({ type: 'SIGN_IN', role }); navigate(`/${role}`) }
 
   return (
     <div className="landing">
@@ -36,7 +41,7 @@ export function Landing() {
           <div>
             <p>Les papiers de Fatma sont restés à Kairouan, dans un sachet en plastique. Elle est aux urgences à Tunis, et le Dr Souki cherche son échographie de mars.</p>
             <div className="actions">
-              <Button kind="white" onClick={explore}>Explorer le cas de Fatma</Button>
+              <Button kind="white" onClick={() => enter('medecin')}>Explorer le cas de Fatma</Button>
               <Button kind="ghost" onClick={() => setAsking(true)}>Demander une démo de 15 min</Button>
             </div>
           </div>
@@ -68,7 +73,7 @@ export function Landing() {
         </div>
         <div className="sheet preview" aria-label="Aperçu du dossier de Fatma" role="group">
           <div className="record-head">
-            <div><h3>{PATIENT.name}</h3><p>{PATIENT.age} ans · {PATIENT.city} · {PATIENT.ins}</p></div>
+            <div><h3>{PATIENT.name}</h3><p>{PATIENT.age} ans · {PATIENT.city} · {PATIENT.cin}</p></div>
             <Allergy />
           </div>
           <Journey exams={EXAMS} today={{ at: START, text: 'Consultation en cours' }} />
@@ -89,11 +94,22 @@ export function Landing() {
         </div>
       </section>
 
+      <section className="for-hospital">
+        <div className="for-hospital-text">
+          <h2>L’hôpital voit qui ouvre quoi, et pourquoi.</h2>
+          <div>
+            <p>Chaque fenêtre allumée est un dossier ouvert aujourd’hui. En orange, un accès d’urgence que la direction médicale doit vérifier. Elle ne lit jamais le contenu des dossiers.</p>
+            <div className="actions"><Button kind="white" onClick={() => enter('hopital')}>Entrer dans l’espace hôpital</Button></div>
+          </div>
+        </div>
+        <Facade events={FIRST_DAY} now={START} />
+      </section>
+
       <section className="closing">
         <Landmark name="sachet" />
         <div>
           <h2>Le sachet en plastique peut enfin prendre sa retraite.</h2>
-          <p>Vous dirigez une clinique ou un laboratoire ? Quinze minutes suffisent pour voir le parcours de Fatma en entier.</p>
+          <p>Vous dirigez un hôpital, une clinique ou un laboratoire ? Quinze minutes suffisent pour voir le parcours de Fatma en entier.</p>
           <div className="actions">
             <Button kind="white" onClick={() => setAsking(true)}>{booking.confirmed ? 'Voir ma demande de démo' : 'Choisir un créneau'}</Button>
           </div>

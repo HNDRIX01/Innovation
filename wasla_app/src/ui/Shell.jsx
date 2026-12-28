@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react'
-import { Bell, ChevronDown, ClipboardClock, FileText, FolderOpen, House, LogOut, Mail, Search, Settings2, ShieldCheck } from 'lucide-react'
+import { Bell, Building2, CalendarCheck, ChevronDown, ClipboardClock, FileText, FolderOpen, House, LogOut, Mail, Search, Send, Settings2, ShieldCheck, Stethoscope, Users } from 'lucide-react'
 import { DOCTOR, PATIENT } from '../fixtures.js'
+import { useDelivery } from '../delivery.js'
 import { capital, shortWeekDate, stamp, time } from '../format.js'
+import { allReviews, doctorById, HOSPITAL, needsDecision, patientById } from '../hospital.js'
 import { canAdvanceDay, isPending, unreadCount } from '../rules.js'
 import { dispatch, navigate, resetDemo, switchRole, useNow, useStore } from '../store.js'
 import { subject } from '../pages/messages.jsx'
 import { Logo } from './Art.jsx'
 import { Button, Dialog, Menu } from './bits.jsx'
+import { DeliveryDialog } from './DeliveryDialog.jsx'
 
 export const FICTION = 'Prototype pédagogique · Données fictives'
 
 export const PEOPLE = {
   medecin: { name: DOCTOR.name, initials: 'DS', short: DOCTOR.institution, place: `${DOCTOR.unit}, ${DOCTOR.institution}`, space: 'Espace médecin' },
   patiente: { name: PATIENT.name, initials: 'FB', short: PATIENT.city, place: PATIENT.city, space: 'Espace patiente' },
+  hopital: { name: HOSPITAL.person, initials: 'DA', short: HOSPITAL.office, place: `${HOSPITAL.office}, ${HOSPITAL.name}`, space: 'Espace hôpital' },
 }
 
 export function doctorAlerts(state) {
@@ -33,7 +37,25 @@ export function doctorAlerts(state) {
   return list
 }
 
-function links(state) {
+// The medical office hears about every access waiting for its decision.
+const hospitalAlerts = (state, now) => allReviews(state, now).filter(needsDecision).map((r) => ({
+  id: r.eventId, at: r.answeredAt ?? r.event.closedAt, path: `/hopital/verifications/${r.eventId}`,
+  text: r.status === 'answered'
+    ? `Le ${doctorById(r.event.doctorId).name} a répondu à votre question.`
+    : `Le ${doctorById(r.event.doctorId).name} a ouvert le dossier de ${patientById(r.event.patientId).name} sans code.`,
+}))
+
+function links(state, now) {
+  if (state.currentViewer === 'hopital') {
+    return [
+      { path: '/hopital', also: '/hopital/service', label: 'Vue d’ensemble', short: 'Hôpital', icon: Building2 },
+      { path: '/hopital/medecins', label: 'Médecins', short: 'Médecins', icon: Stethoscope },
+      { path: '/hopital/patients', label: 'Patients', short: 'Patients', icon: Users },
+      { path: '/hopital/acces', label: 'Journal des accès', short: 'Accès', icon: ClipboardClock },
+      { path: '/hopital/verifications', label: 'Vérifications', short: 'Vérifier', icon: ShieldCheck, count: hospitalAlerts(state, now).length },
+      { path: '/hopital/essai', label: 'Essai', short: 'Essai', icon: CalendarCheck },
+    ]
+  }
   if (state.currentViewer === 'patiente') {
     return [
       { path: '/patiente', label: 'Accueil', short: 'Accueil', icon: House },
@@ -53,14 +75,15 @@ function links(state) {
 }
 
 const isCurrent = (link, route) => {
-  const home = link.path === '/medecin' || link.path === '/patiente'
-  return home ? route === link.path : route.startsWith(link.path) || (link.also && route.startsWith(link.also))
+  const home = link.path.split('/').length === 2
+  return home ? route === link.path || Boolean(link.also && route.startsWith(link.also)) : route.startsWith(link.path) || (link.also && route.startsWith(link.also))
 }
 
 function Nav({ state, className, short }) {
+  const now = useNow()
   return (
     <nav className={className} aria-label="Navigation principale">
-      {links(state).map((link) => (
+      {links(state, now).map((link) => (
         <a key={link.path} href={`#${link.path}`} aria-current={isCurrent(link, state.selectedRoute) ? 'page' : undefined}>
           <link.icon size={18} aria-hidden="true" />
           <span>{short ? link.short : link.label}</span>
@@ -98,7 +121,7 @@ export function Notifications() {
       path: m.kind === 'access' || m.kind === 'emergency' ? '/patiente/acces' : `/patiente/messages/${m.id}`,
       open: () => dispatch({ type: 'READ_MESSAGE', id: m.id }),
     }))
-    : doctorAlerts(state)
+    : state.currentViewer === 'hopital' ? hospitalAlerts(state, now) : doctorAlerts(state)
   return (
     <Menu className="bell" align="right" label={items.length ? `Notifications, ${items.length} à lire` : 'Notifications'}
       trigger={<><Bell size={19} aria-hidden="true" />{items.length > 0 && <b className="count">{items.length}</b>}</>}>
@@ -114,13 +137,15 @@ export function Notifications() {
 }
 
 export function PageHead({ title, children, plain }) {
+  // The hospital keeps its bell in the masthead.
+  const { currentViewer } = useStore()
   return (
     <header className="page-head">
       <div>
         <h1 tabIndex={-1}>{title}</h1>
         {children && <p>{children}</p>}
       </div>
-      {!plain && <Notifications />}
+      {!plain && currentViewer !== 'hopital' && <Notifications />}
     </header>
   )
 }
@@ -128,7 +153,7 @@ export function PageHead({ title, children, plain }) {
 export function ResetDialog({ onClose }) {
   return (
     <Dialog title="Réinitialiser la démonstration ?" onClose={onClose}>
-      <p>Les demandes, les codes, le journal, les notes, les préférences et l’horloge reviennent à leur état de départ.</p>
+      <p>Les demandes, les codes, le journal, les notes, les préférences et l’horloge reviennent à leur état de départ. L’envoi réel des codes est désactivé.</p>
       <div className="actions">
         <Button kind="primary" onClick={() => { onClose(); resetDemo() }}>Tout réinitialiser</Button>
         <Button onClick={onClose}>Annuler</Button>
@@ -140,15 +165,18 @@ export function ResetDialog({ onClose }) {
 // Everything in this strip belongs to the presenter, not to the product.
 function DemoBar({ state }) {
   const [resetting, setResetting] = useState(false)
+  const [sending, setSending] = useState(false)
+  const delivery = useDelivery()
+  const sendLabel = delivery.active ? `Code réel par ${delivery.channel === 'sms' ? 'SMS' : 'e-mail'}` : 'Code simulé'
   const now = useNow()
   const viewer = state.currentViewer
   const pending = isPending(state)
   const skip = () => dispatch({ type: 'SKIP_TO_EXPIRY' })
-  const nextDay = () => { dispatch({ type: 'ADVANCE_DAY' }); dispatch({ type: 'NOTICE', text: 'Un jour a passé. L’établissement a écrit au Dr Souki.' }) }
+  const nextDay = () => dispatch({ type: 'ADVANCE_DAY' })
   const controls = [
     { label: 'Faire expirer le code', hint: pending ? 'Avance l’horloge de quelques minutes' : 'Aucun code en attente', on: pending, run: skip },
     { label: 'Faire expirer la session', hint: state.activeGrant ? 'Avance l’horloge jusqu’à la fin des 15 minutes' : 'Aucun dossier ouvert', on: Boolean(state.activeGrant), run: skip },
-    { label: 'Simuler J+1', hint: canAdvanceDay(state) ? 'Passe au lendemain de l’accès d’urgence' : 'Disponible après un accès d’urgence terminé', on: canAdvanceDay(state), run: nextDay },
+    { label: 'Simuler J+1', hint: canAdvanceDay(state) ? 'Passe au lendemain, quand les réponses arrivent' : 'Disponible après un accès d’urgence terminé', on: canAdvanceDay(state), run: nextDay },
   ]
   return (
     <div className="demo-bar" role="region" aria-label="Mode démo">
@@ -156,6 +184,7 @@ function DemoBar({ state }) {
       <div className="demo-switch" role="group" aria-label="Changer de personne">
         <button type="button" aria-pressed={viewer === 'medecin'} onClick={() => switchRole('medecin')}>Médecin</button>
         <button type="button" aria-pressed={viewer === 'patiente'} onClick={() => switchRole('patiente')}>Patiente</button>
+        <button type="button" aria-pressed={viewer === 'hopital'} onClick={() => switchRole('hopital')}>Hôpital</button>
       </div>
       <Menu className="demo-time" label="Contrôles du temps" trigger={<><span className="num"><span className="demo-date">{shortWeekDate(now)}, </span>{time(now)}</span><ChevronDown size={15} aria-hidden="true" /></>}>
         {(close) => (
@@ -169,7 +198,13 @@ function DemoBar({ state }) {
           </>
         )}
       </Menu>
+      {delivery.server && (
+        <button type="button" className="demo-send" aria-label={sendLabel} title={sendLabel} data-active={delivery.active || undefined} onClick={() => setSending(true)}>
+          <Send size={14} aria-hidden="true" /><span>{sendLabel}</span>
+        </button>
+      )}
       <span className="fiction">{FICTION}</span>
+      {sending && <DeliveryDialog onClose={() => setSending(false)} />}
       {resetting && <ResetDialog onClose={() => setResetting(false)} />}
     </div>
   )
@@ -185,13 +220,36 @@ export function Notice() {
   return <div className="notice-area" role="status">{notice && <p key={notice.id} className={`notice notice-${notice.tone}`}>{notice.text}</p>}</div>
 }
 
+const Skip = () => (
+  <a className="skip" href="#contenu" onClick={(e) => { e.preventDefault(); document.querySelector('main h1')?.focus() }}>Aller au contenu</a>
+)
+
+// The hospital looks at everyone at once: full width, under one masthead.
+function HospitalShell({ state, children }) {
+  return (
+    <div className="hospital" data-role="hopital" data-compact={state.settings.hopital.compactLists || undefined}>
+      <Skip />
+      <DemoBar state={state} />
+      <header className="masthead">
+        <a href="#/hopital" className="masthead-name" aria-label={`Wasla, ${HOSPITAL.name}, vue d’ensemble`}><Logo size={34} /></a>
+        <Nav state={state} className="masthead-nav" />
+        <Notifications />
+        <Account state={state} align="right" />
+      </header>
+      <main id="contenu">{children}</main>
+      <Nav state={state} className="tab-nav" short />
+    </div>
+  )
+}
+
 export function Shell({ children }) {
   const state = useStore()
   const me = PEOPLE[state.currentViewer]
   const { compactLists } = state.settings[state.currentViewer]
+  if (state.currentViewer === 'hopital') return <HospitalShell state={state}>{children}</HospitalShell>
   return (
     <div className="shell" data-role={state.currentViewer} data-compact={compactLists || undefined}>
-      <a className="skip" href="#contenu" onClick={(e) => { e.preventDefault(); document.querySelector('main h1')?.focus() }}>Aller au contenu</a>
+      <Skip />
       <DemoBar state={state} />
       <header className="side">
         <Logo size={34} />

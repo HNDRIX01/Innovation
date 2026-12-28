@@ -10,7 +10,7 @@ export function DoctorHistory() {
   return (
     <>
       <PageHead title="Mes accès">Chaque ouverture de dossier est enregistrée. Une ligne ne peut pas être supprimée.</PageHead>
-      <Ledger events={auditEvents} empty="Vous n’avez ouvert aucun dossier." />
+      <Ledger events={auditEvents} empty="Vous n’avez ouvert aucun dossier pendant cette garde." />
     </>
   )
 }

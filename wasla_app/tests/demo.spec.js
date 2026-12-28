@@ -1,84 +1,24 @@
-import { test as base, expect } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
+import { button, CIN, CLINICAL, emergency, expect, expectLocked, expectNoAccess, identify, link, openRecord, readCode, request, role, test, timeControl, tryCode, wrong } from './helpers.js'
 
-const CLINICAL = /pénicilline|Metformine|Amlodipine|Diabète|Hypertension|Bilan sanguin|chographie/i
-
-// Any console error, page error or request to another host fails the test.
-const test = base.extend({
-  page: async ({ page }, use) => {
-    const problems = []
-    page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) problems.push(m.text()) })
-    page.on('pageerror', (e) => problems.push(e.message))
-    page.on('request', (r) => { if (!/^(http:\/\/127\.0\.0\.1:4173|data:|blob:|file:)/.test(r.url())) problems.push(`External request: ${r.url()}`) })
-    await use(page)
-    expect(problems).toEqual([])
-  },
-})
-
-const button = (page, name) => page.getByRole('button', { name, exact: true })
-const role = (page, name) => page.getByRole('group', { name: 'Changer de personne' }).getByRole('button', { name }).click()
-const link = (page, name) => page.getByRole('navigation').getByRole('link', { name }).first().click()
-
-async function timeControl(page, name) {
-  await button(page, 'Contrôles du temps').click()
-  await page.getByRole('button', { name }).click()
-}
-async function identify(page) {
-  await button(page, 'Utiliser le cas de Fatma').click()
-  await button(page, 'Rechercher').click()
-  await button(page, 'Oui, c’est Fatma B.').click()
-}
-async function request(page) {
-  await page.goto('/#/demo')
-  await identify(page)
-  await button(page, 'Envoyer le code à la patiente').click()
-}
-async function readCode(page) {
-  await page.getByRole('button', { name: 'Ouvrir la boîte de Fatma' }).click()
-  const code = await page.getByTestId('code').textContent()
-  expect(code).toMatch(/^\d{6}$/)
-  return code
-}
-async function tryCode(page, code) {
-  await page.getByLabel('Code communiqué par Fatma').fill(code)
-  await button(page, 'Vérifier et ouvrir').click()
-}
-async function openRecord(page) {
-  await request(page)
-  const code = await readCode(page)
-  await page.getByRole('button', { name: 'Simuler la transmission du code' }).click()
-  await button(page, 'Vérifier et ouvrir').click()
-  await expect(page.getByText('Allergie à la pénicilline')).toBeVisible()
-  return code
-}
-async function emergency(page) {
-  await page.goto('/#/demo')
-  await identify(page)
-  await button(page, 'Accès d’urgence').click()
-  await button(page, 'Utiliser un exemple').click()
-  await page.getByRole('checkbox').check()
-  await button(page, 'Confirmer l’accès d’urgence').click()
-}
-const wrong = (code) => [1, 2, 3].map((n) => String((Number(code) + n) % 1_000_000).padStart(6, '0'))
-async function expectNoAccess(page) {
-  await page.goto('/#/medecin/historique')
-  await expect(page.getByText('Vous n’avez ouvert aucun dossier.')).toBeVisible()
-}
-async function expectLocked(page) {
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/verrouillé|retiré l’accès|session a expiré/)
-  await expect(page.locator('main')).not.toContainText(CLINICAL)
-}
-
-test('unknown ID, retry with 4821, nothing clinical before consent', async ({ page }) => {
+test('the CIN: length, unknown number, then Fatma, and nothing clinical before consent', async ({ page }) => {
   await page.goto('/#/connexion')
   await page.getByRole('button', { name: 'Entrer en mode démo, Professionnel de santé' }).click()
-  await page.getByLabel('Rechercher par identifiant').fill('WAS-9999')
+  await page.getByLabel('Rechercher par CIN').fill('0964')
   await button(page, 'Rechercher').click()
-  await expect(page.getByRole('alert')).toContainText('Aucun patient trouvé')
-  await page.getByLabel('Identifiant du patient').fill('4821')
+  await expect(page.getByRole('alert')).toHaveText('Un CIN compte huit chiffres. Il en manque 4.')
+  const field = page.getByLabel('CIN du patient')
+  await field.fill('')
+  await field.pressSequentially('WAS-1111 2222 99')
+  await expect(field).toHaveValue('11112222')
   await button(page, 'Rechercher').click()
-  for (const text of ['Fatma B.', '62 ans', 'Kairouan', 'INS •••• 4821', 'f•••@example.test']) await expect(page.locator('main')).toContainText(text)
+  await expect(page.getByRole('alert')).toContainText('Aucun patient trouvé avec ce CIN')
+  await field.fill('0964 4821')
+  await button(page, 'Rechercher').click()
+  for (const text of ['Fatma B.', '62 ans', 'Kairouan', 'CIN •••• 4821', 'f•••@example.test']) await expect(page.locator('main')).toContainText(text)
   await expect(page.locator('body')).not.toContainText(CLINICAL)
+  await expect(page.locator('body')).not.toContainText(CIN)
+  expect(page.url()).not.toContain(CIN)
   await expect(button(page, 'Accès d’urgence')).toHaveCount(0)
   await button(page, 'Oui, c’est Fatma B.').click()
   await button(page, 'Envoyer le code à la patiente').click()
@@ -402,12 +342,18 @@ test('phone: every main action is reachable and nothing overflows', async ({ pag
   await button(page, 'Lire : Échographie cardiaque').click()
   await fits()
   await button(page, 'Retour au dossier').click()
-  for (const [who, tabs] of [['Médecin', ['Accueil', 'Dossier', 'Suivi', 'Mes accès']], ['Patiente', ['Accueil', 'Dossier', 'Messages', 'Accès']]]) {
+  for (const [who, tabs] of [['Médecin', ['Accueil', 'Dossier', 'Suivi', 'Mes accès']], ['Patiente', ['Accueil', 'Dossier', 'Messages', 'Accès']], ['Hôpital', ['Hôpital', 'Médecins', 'Patients', 'Accès', 'Vérifier', 'Essai']]]) {
     await role(page, who)
     for (const tab of tabs) {
       await page.locator('.tab-nav').getByRole('link', { name: tab }).click()
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await fits()
+      if (who === 'Hôpital' && tab === 'Accès') {
+        for (const period of ['Hier', 'Les 7 derniers jours']) {
+          await page.getByRole('combobox', { name: 'Période', exact: true }).selectOption(period)
+          await fits()
+        }
+      }
     }
     await page.getByRole('button', { name: /^Compte de/ }).click()
     await button(page, 'Paramètres').click()

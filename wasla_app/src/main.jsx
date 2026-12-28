@@ -5,6 +5,7 @@ import '@fontsource/open-sauce-one/latin-500.css'
 import '@fontsource/open-sauce-one/latin-700.css'
 import '@fontsource/open-sauce-one/latin-800.css'
 import './styles.css'
+import './hospital.css'
 import { App } from './App.jsx'
 
 createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Lock } from 'lucide-react'
-import { DOCTOR, EXAMPLES, EXAMS } from '../fixtures.js'
+import { DOCTOR, EXAMPLES, EXAMS, PATIENT } from '../fixtures.js'
 import { date, time } from '../format.js'
 import { isEmergency } from '../rules.js'
 import { dispatch, navigate, now, useStore } from '../store.js'
@@ -47,6 +47,7 @@ function NoteEditor({ onClose }) {
 
 const CLOSED = {
   patient: (at) => ['Fatma a retiré l’accès', `Son dossier est refermé depuis ${time(at)}. Demandez-lui un nouveau code si elle est d’accord.`],
+  suspended: () => ['Votre habilitation est suspendue', 'L’établissement a refermé ce dossier. Contactez la direction médicale.'],
   timeout: (at) => ['La session a expiré', `Le dossier s’est refermé à ${time(at)}, après 15 minutes.`],
 }
 
@@ -89,7 +90,7 @@ export function DoctorRecord({ examRef }) {
         <header className="record-head">
           <div>
             <h1 tabIndex={-1}>{patient.name}</h1>
-            <p>{patient.age} ans · {patient.city} · {patient.ins}</p>
+            <p>{patient.age} ans · {patient.city} · {patient.cin}</p>
           </div>
           <Allergy />
         </header>
@@ -127,7 +128,7 @@ export function DoctorRecord({ examRef }) {
 export function PatientRecord({ examRef }) {
   const state = useStore()
   const { exam, open, close } = useExam('/patiente/dossier', examRef)
-  const patient = state.patients['WAS-4821']
+  const patient = state.patients[PATIENT.id]
   const active = state.activeGrant && !isEmergency(state.activeGrant)
   return (
     <div className="record-page" data-panel={exam ? '' : undefined}>
@@ -135,7 +136,7 @@ export function PatientRecord({ examRef }) {
         <header className="record-head">
           <div>
             <h1 tabIndex={-1}>Mon dossier</h1>
-            <p>{patient.name} · {patient.age} ans · {patient.city} · {patient.ins}</p>
+            <p>{patient.name} · {patient.age} ans · {patient.city} · {patient.cin}</p>
           </div>
           <Allergy />
           <Notifications />

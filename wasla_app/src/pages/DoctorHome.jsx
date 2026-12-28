@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { BOARD, PATIENT } from '../fixtures.js'
 import { capital, time, weekDate } from '../format.js'
-import { isPending } from '../rules.js'
+import { isPending, isSuspended } from '../rules.js'
 import { dispatch, navigate, useNow, useStore } from '../store.js'
 import { Button, Countdown, Empty } from '../ui/bits.jsx'
 import { PageHead } from '../ui/Shell.jsx'
-import { Ledger, REVIEW } from './Ledger.jsx'
+import { Ledger, reviewLabel } from './Ledger.jsx'
+import { CinField, SuspendedNotice } from './Lookup.jsx'
 
 function lookUp(query) {
   dispatch({ type: 'LOOKUP', query })
@@ -13,7 +14,8 @@ function lookUp(query) {
 }
 
 function NextStep() {
-  const { activeGrant: grant, pendingRequest: request } = useStore()
+  const state = useStore()
+  const { activeGrant: grant, pendingRequest: request } = state
   const [query, setQuery] = useState('')
   if (grant) {
     return (
@@ -33,16 +35,8 @@ function NextStep() {
       </section>
     )
   }
-  return (
-    <form className="focus lookup" onSubmit={(e) => { e.preventDefault(); lookUp(query) }}>
-      <label htmlFor="patient-id">Rechercher par identifiant</label>
-      <div>
-        <input id="patient-id" value={query} placeholder="WAS-0000" autoComplete="off" spellCheck="false" onChange={(e) => setQuery(e.target.value)} />
-        <Button kind="primary" type="submit">Rechercher</Button>
-      </div>
-      <button type="button" className="link" onClick={() => { setQuery(PATIENT.id); document.getElementById('patient-id').focus() }}>Utiliser le cas de Fatma</button>
-    </form>
-  )
+  if (isSuspended(state)) return <SuspendedNotice />
+  return <CinField label="Rechercher par CIN" query={query} setQuery={setQuery} onSearch={lookUp} />
 }
 
 function boardStatus(state) {
@@ -112,7 +106,7 @@ export function DoctorHome() {
               : (
                 <ul className="rows plain">
                   {state.reviews.map((r) => (
-                    <li key={r.eventId}><a className="link" href={`#/medecin/suivi/${r.eventId}`}>Fatma B.</a><span>{REVIEW[r.status]}</span></li>
+                    <li key={r.eventId}><a className="link" href={`#/medecin/suivi/${r.eventId}`}>Fatma B.</a><span>{reviewLabel(r)}</span></li>
                   ))}
                 </ul>
               )}

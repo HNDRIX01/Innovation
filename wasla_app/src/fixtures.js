@@ -10,6 +10,7 @@ export const TIME_ZONE = 'Africa/Tunis'
 export const REQUEST_TTL = 5 * MINUTE
 export const GRANT_TTL = 15 * MINUTE
 export const MAX_ATTEMPTS = 3
+export const CIN_LENGTH = 8
 
 export const DOCTOR = {
   name: 'Dr Souki',
@@ -19,12 +20,14 @@ export const DOCTOR = {
   contact: 's•••@example.test',
 }
 
+// The key of a record is the national identity card number (CIN): 8 digits.
+// This one is made up. Screens other than the search field only show its end.
 export const PATIENT = {
-  id: 'WAS-4821',
+  id: '09644821',
   name: 'Fatma B.',
   age: 62,
   city: 'Kairouan',
-  ins: 'INS •••• 4821',
+  cin: 'CIN •••• 4821',
   contact: 'f•••@example.test',
   allergy: 'Allergie à la pénicilline',
   history: ['Diabète de type 2', 'Hypertension artérielle'],
@@ -93,6 +96,7 @@ export const EMERGENCY_REASONS = [
 export const EXAMPLES = {
   justification: 'Malaise à l’accueil, aucune réponse aux questions. Recherche d’allergies et de traitements.',
   note: 'Compte rendu de Sousse consulté avec la patiente.',
+  question: 'Bonjour, pouvez-vous préciser pourquoi le patient ne pouvait pas donner de code, et ce que vous avez consulté ?',
   answer: 'La patiente ne pouvait pas répondre à son arrivée. J’ai consulté ses allergies, ses traitements et l’échographie de mars.',
 }
 
@@ -113,4 +117,5 @@ export const DEFAULT_BOOKING = {
 export const DEFAULT_SETTINGS = {
   medecin: { largeText: false, compactLists: false, defaultPurpose: 'Consultation' },
   patiente: { largeText: false, compactLists: false, noteMessages: true, endMessages: false },
+  hopital: { largeText: false, compactLists: false },
 }

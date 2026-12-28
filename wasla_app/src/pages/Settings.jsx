@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { DOCTOR, PATIENT, PURPOSES } from '../fixtures.js'
+import { HOSPITAL } from '../hospital.js'
 import { dispatch, useStore } from '../store.js'
 import { Button, Choice } from '../ui/bits.jsx'
 import { PageHead, ResetDialog } from '../ui/Shell.jsx'
 
 const IDENTITY = {
   medecin: [['Nom', DOCTOR.name], ['Rôle', DOCTOR.title], ['Établissement', `${DOCTOR.unit}, ${DOCTOR.institution}`], ['Contact', DOCTOR.contact]],
-  patiente: [['Nom', PATIENT.name], ['Rôle', 'Patiente'], ['Ville', PATIENT.city], ['Identifiant', PATIENT.ins], ['Contact', PATIENT.contact]],
+  patiente: [['Nom', PATIENT.name], ['Rôle', 'Patiente'], ['Ville', PATIENT.city], ['CIN', PATIENT.cin.replace('CIN ', '')], ['Contact', PATIENT.contact]],
+  hopital: [['Nom', HOSPITAL.person], ['Rôle', HOSPITAL.office], ['Établissement', HOSPITAL.name], ['Droits', 'Accès et vérifications, sans contenu médical']],
 }
 
 function Toggle({ checked, onChange, locked, children, hint }) {
@@ -27,7 +29,7 @@ export function Settings() {
   const dirty = Object.keys(saved).some((key) => saved[key] !== draft[key])
 
   return (
-    <>
+    <div className="page">
       <PageHead title="Paramètres" />
       <div className="settings">
         <section aria-labelledby="identity">
@@ -60,6 +62,6 @@ export function Settings() {
         </section>
       </div>
       {resetting && <ResetDialog onClose={() => setResetting(false)} />}
-    </>
+    </div>
   )
 }

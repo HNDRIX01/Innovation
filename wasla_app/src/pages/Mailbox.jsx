@@ -8,7 +8,7 @@ import { Button, Countdown, DemoButton, Empty } from '../ui/bits.jsx'
 import { PageHead } from '../ui/Shell.jsx'
 import { CODE_STATUS, preview, SENDER, subject } from './messages.jsx'
 
-function CodeBody({ message }) {
+function CodeBody({ message, transmission }) {
   const live = message.codeStatus === 'pending'
   const relay = () => { dispatch({ type: 'RELAY_CODE', requestId: message.requestId }); switchRole('medecin', '/medecin/acces') }
   return (
@@ -20,6 +20,7 @@ function CodeBody({ message }) {
         {live ? <output data-testid="code">{message.code}</output> : <del data-testid="old-code">{message.code}</del>}
         <span>{live ? <>Valable 5 minutes. Il reste <Countdown until={message.expiresAt} />.</> : 'Il n’ouvre plus votre dossier.'}</span>
       </div>
+      {transmission && transmission.status !== 'failed' && <p className="quiet">Ce code est aussi envoyé par {transmission.channel === 'sms' ? 'SMS' : 'e-mail'} à {transmission.to}, pour la démonstration.</p>}
       {live && (
         <>
           <p>Si vous n’êtes pas à l’origine de cette demande, refusez-la.</p>
@@ -34,7 +35,7 @@ function CodeBody({ message }) {
 function Body({ message, state }) {
   const event = state.auditEvents.find((e) => e.id === message.eventId)
   const journal = <div className="actions"><Button kind="primary" onClick={() => navigate('/patiente/acces')}>{event && !event.closedAt && event.kind !== 'emergency' ? 'Voir ou retirer l’accès' : 'Voir le journal des accès'}</Button></div>
-  if (message.kind === 'code') return <CodeBody message={message} />
+  if (message.kind === 'code') return <CodeBody message={message} transmission={state.transmissions[message.requestId]} />
   if (message.kind === 'access') {
     return <><p>Bonjour Fatma,</p><p>Le {DOCTOR.name} a ouvert votre dossier à {time(event.openedAt)} avec le code que vous lui avez donné. Motif : {event.purpose.toLowerCase()}.</p><p>L’accès se referme seul après 15 minutes. Vous pouvez le retirer avant.</p>{journal}</>
   }
@@ -43,6 +44,9 @@ function Body({ message, state }) {
   }
   if (message.kind === 'note') {
     return <><p>Bonjour Fatma,</p><p>Le {DOCTOR.name} a ajouté une note à votre dossier.</p><div className="actions"><Button kind="primary" onClick={() => navigate('/patiente/dossier')}>Lire la note</Button></div></>
+  }
+  if (message.kind === 'review') {
+    return <><p>Bonjour Fatma,</p><p>Le {DOCTOR.institution} a vérifié l’accès d’urgence du {DOCTOR.name}, ouvert {stamp(event.openedAt, message.at)}.</p><p><b>{message.verdict === 'justified' ? 'L’accès était justifié.' : 'L’accès n’était pas justifié. L’établissement le traite avec le médecin.'}</b></p>{journal}</>
   }
   return <><p>Bonjour Fatma,</p><p>Le {DOCTOR.name} n’a plus accès à votre dossier.</p>{journal}</>
 }
@@ -55,7 +59,7 @@ export function Mailbox({ messageId }) {
 
   return (
     <>
-      <PageHead title="Messages">Boîte simulée de {PATIENT.contact}. Aucun e-mail réel n’est envoyé.</PageHead>
+      <PageHead title="Messages">Boîte simulée de {PATIENT.contact}. Ces messages restent dans l’application.</PageHead>
       <div className="mailbox" data-open={message ? '' : undefined}>
         {state.inbox.length === 0
           ? <Empty>Aucun message. Un code arrive ici quand un médecin demande l’accès à votre dossier.</Empty>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { DOCTOR } from '../fixtures.js'
-import { time } from '../format.js'
+import { capital, time } from '../format.js'
 import { dispatch, navigate, sendCode, switchRole, useStore } from '../store.js'
 import { Button, Countdown, DemoButton } from '../ui/bits.jsx'
 import { PageHead } from '../ui/Shell.jsx'
@@ -29,6 +29,19 @@ function CodeInput({ value, error }) {
   )
 }
 
+const PROGRESS = {
+  sending: (by) => `Envoi du ${by} en cours…`,
+  sent: (by) => `${by} envoyé.`,
+  delivered: (by) => `${by} reçu sur le téléphone.`,
+}
+
+// Real sending: where the message stands, never what it says.
+function Transmission({ value }) {
+  const by = value.channel === 'sms' ? 'SMS' : 'e-mail'
+  if (value.status === 'failed') return <p className="transmission transmission-failed" role="status">{value.error ?? `Le ${by} n’est pas parti.`} Le code reste dans la boîte simulée de Fatma.</p>
+  return <p className="transmission" data-status={value.status} role="status"><b>{capital(PROGRESS[value.status](by))}</b> {value.to}</p>
+}
+
 export function Verify() {
   const state = useStore()
   const { pendingRequest: request, codeDraft, inbox } = state
@@ -52,6 +65,7 @@ export function Verify() {
             <form className="focus" onSubmit={submit}>
               <h2><label htmlFor="code">Code communiqué par Fatma</label></h2>
               <p>{request.resent ? 'Nouveau code envoyé' : 'Code envoyé'} à {patient.contact} à {time(request.createdAt)}. Il est valable encore <Countdown until={request.expiresAt} />.</p>
+              {state.transmissions[request.id] && <Transmission value={state.transmissions[request.id]} />}
               <CodeInput value={codeDraft} error={request.error} />
               <span className="error" id="e-code" role="alert">{request.error}</span>
               <div className="actions">

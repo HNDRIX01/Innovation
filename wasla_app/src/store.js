@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { deactivate, probe, transmit } from './delivery.js'
 import { clockNow, initialState, isPending, reduce } from './rules.js'
 
 const SETTINGS_KEY = 'wasla.preferences'
@@ -17,7 +18,7 @@ function write(storage, key, value) {
 const currentPath = () => window.location.hash.replace(/^#/, '') || '/'
 
 const storedRole = read(sessionStorage, VIEWER_KEY)
-const reloadedViewer = ['medecin', 'patiente'].includes(storedRole) ? storedRole : null
+const reloadedViewer = ['medecin', 'patiente', 'hopital'].includes(storedRole) ? storedRole : null
 
 // Only preferences and the chosen role survive a reload. Codes, requests,
 // grants and the journal live in memory and are gone.
@@ -71,6 +72,7 @@ export function sendCode(purpose) {
     code = String(n % 1_000_000).padStart(6, '0')
   } while (used.has(code))
   dispatch({ type: 'SEND_CODE', purpose, code })
+  if (state.pendingRequest?.code === code) transmit(state.pendingRequest, (progress) => dispatch({ type: 'TRANSMISSION', ...progress }))
   navigate('/medecin/acces')
 }
 
@@ -82,6 +84,7 @@ export function switchRole(role, path) {
 
 // Where each person was: the presenter comes back to the same request.
 function landingFor(role) {
+  if (role === 'hopital') return '/hopital'
   if (role === 'patiente') return isPending(state) ? '/patiente/messages' : '/patiente'
   if (state.activeGrant) return '/medecin/dossier'
   if (state.pendingRequest) return '/medecin/acces'
@@ -91,6 +94,7 @@ function landingFor(role) {
 export function resetDemo() {
   write(localStorage, SETTINGS_KEY, null)
   write(sessionStorage, VIEWER_KEY, null)
+  deactivate()
   state = initialState({ realNow: Date.now() })
   window.history.pushState(null, '', '#/')
   dispatch({ type: 'NOTICE', text: 'Démonstration réinitialisée.', tone: 'done' })
@@ -101,6 +105,7 @@ window.addEventListener('popstate', syncRoute)
 window.addEventListener('hashchange', syncRoute)
 document.addEventListener('visibilitychange', () => dispatch({ type: 'TICK' }))
 setInterval(() => dispatch({ type: 'TICK' }), 500)
+probe()
 
 if (reloadedViewer) {
   dispatch({ type: 'NOTICE', text: 'Page rechargée : les demandes, les codes et les accès en cours sont effacés.' })

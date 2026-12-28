@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { canAdvanceDay, initialState, reduce, unreadCount } from '../src/rules.js'
+import { doctorById, hospitalLog, isOnDuty, patientById } from '../src/hospital.js'
 import { DAY, GRANT_TTL, MINUTE, REQUEST_TTL, START } from '../src/fixtures.js'
 
 // Plays a list of [action, minutes elapsed] on a fresh state.
@@ -13,22 +14,25 @@ function play(steps, from = initialState()) {
   }, from)
 }
 
+const CIN = '09644821'
 const signIn = { type: 'SIGN_IN', role: 'medecin' }
-const identify = [signIn, { type: 'LOOKUP', query: '4821' }, { type: 'CONFIRM_IDENTITY' }]
+const identify = [signIn, { type: 'LOOKUP', query: CIN }, { type: 'CONFIRM_IDENTITY' }]
 const send = (code) => ({ type: 'SEND_CODE', purpose: 'Consultation', code })
 const attempt = (value) => [{ type: 'TYPE_CODE', value }, { type: 'SUBMIT_CODE' }]
 const opened = [...identify, send('111111'), ...attempt('111111')]
 const emergency = { type: 'CONFIRM_EMERGENCY', reason: 'Patiente inconsciente', justification: 'Exemple' }
 
-test('lookup accepts both identifiers and rejects the rest', () => {
-  for (const query of ['WAS-4821', 'was-4821 ', '4821']) {
-    assert.equal(play([signIn, { type: 'LOOKUP', query }]).lookup.patientId, 'WAS-4821')
+test('a patient is found by the eight digits of the CIN, and nothing else', () => {
+  for (const query of [CIN, ' 0964 4821 ', '09.644.821']) {
+    assert.equal(play([signIn, { type: 'LOOKUP', query }]).lookup.patientId, CIN)
   }
-  assert.equal(play([signIn, { type: 'LOOKUP', query: '9999' }]).lookup.patientId, null)
+  for (const query of ['4821', '0964482', '9644821', '11112222', 'WAS-4821', '']) {
+    assert.equal(play([signIn, { type: 'LOOKUP', query }]).lookup.patientId, null, query)
+  }
 })
 
 test('no code can be sent before the identity is confirmed', () => {
-  const state = play([signIn, { type: 'LOOKUP', query: '4821' }, send('111111')])
+  const state = play([signIn, { type: 'LOOKUP', query: CIN }, send('111111')])
   assert.equal(state.pendingRequest, null)
   assert.equal(state.inbox.length, 0)
 })
@@ -136,4 +140,74 @@ test('optional messages follow the patient’s preferences, access notices do no
   const state = play([quiet, ...opened, { type: 'ADD_NOTE', text: 'Vu' }, { type: 'END_ACCESS' }])
   assert.deepEqual(state.inbox.map((m) => m.kind), ['closed', 'access', 'code'])
   assert.equal(unreadCount(state), 3)
+})
+
+const hospital = { type: 'SWITCH_ROLE', role: 'hopital' }
+const doctor = { type: 'SWITCH_ROLE', role: 'medecin' }
+
+test('the hospital questions an emergency access, reads the answer and closes the check', () => {
+  const open = play([...identify, emergency, hospital])
+  const eventId = open.auditEvents[0].id
+  const ask = { type: 'REQUEST_DETAILS', eventId, question: 'Pourquoi ?' }
+  assert.equal(play([ask], open).reviews[0].status, 'scheduled', 'the access is still open')
+
+  const asked = play([doctor, { type: 'END_ACCESS' }, ask, hospital, { ...ask, question: ' ' }, ask], open)
+  assert.equal(asked.reviews[0].status, 'requested')
+  assert.equal(asked.reviews[0].question, 'Pourquoi ?')
+  const close = (verdict, comment) => ({ type: 'CLOSE_REVIEW', eventId, verdict, comment })
+  assert.equal(play([close('justified')], asked).reviews[0].status, 'requested', 'the answer is awaited')
+
+  const answered = play([doctor, { type: 'ANSWER_REVIEW', eventId, text: 'Inconsciente' }, close('justified'), hospital], asked)
+  assert.equal(answered.reviews[0].status, 'answered', 'only the hospital decides')
+  assert.equal(play([close('unjustified', ' ')], answered).reviews[0].status, 'answered', 'a refusal needs a reason')
+  const closed = play([close('justified'), close('unjustified', 'Non')], answered)
+  assert.equal(closed.reviews[0].verdict, 'justified')
+  assert.equal(closed.inbox[0].kind, 'review')
+  assert.equal(closed.inbox.filter((m) => m.kind === 'review').length, 1)
+})
+
+test('another doctor answers the next day, and Fatma is not told about it', () => {
+  const start = play([{ type: 'SIGN_IN', role: 'hopital' }])
+  assert.equal(canAdvanceDay(start), false)
+  const asked = play([{ type: 'REQUEST_DETAILS', eventId: 'u0616', question: 'Pourquoi ?' }], start)
+  assert.equal(canAdvanceDay(asked), true)
+  const answered = play([{ type: 'ADVANCE_DAY' }], asked)
+  const review = answered.hospitalReviews.find((r) => r.eventId === 'u0616')
+  assert.equal(review.status, 'answered')
+  assert.match(review.answer, /repris connaissance/)
+  assert.equal(play([{ type: 'CLOSE_REVIEW', eventId: 'u0616', verdict: 'justified' }], answered).inbox.length, 0)
+})
+
+test('suspending a doctor closes the record and blocks every way in', () => {
+  const state = play([...opened, { type: 'SUSPEND', doctorId: 'souki' }])
+  assert.ok(state.activeGrant, 'a doctor cannot suspend anyone')
+  const cut = play([hospital, { type: 'SUSPEND', doctorId: 'souki' }, ...identify, send('222222'), emergency], state)
+  assert.equal(cut.activeGrant, null)
+  assert.equal(cut.lookup, null)
+  assert.equal(cut.pendingRequest, null)
+  assert.equal(cut.auditEvents.length, 1)
+  assert.equal(cut.auditEvents[0].closedBy, 'suspended')
+  const back = play([hospital, { type: 'REINSTATE', doctorId: 'souki' }, doctor, ...opened.slice(1)], cut)
+  assert.ok(back.activeGrant)
+})
+
+test('a pending code dies when the doctor is suspended', () => {
+  const state = play([...identify, send('111111'), hospital, { type: 'SUSPEND', doctorId: 'souki' }, doctor, ...attempt('111111')])
+  assert.equal(state.activeGrant, null)
+  assert.equal(state.inbox[0].codeStatus, 'cancelled')
+})
+
+test('the hospital journal is coherent: right service, on duty, during the stay', () => {
+  const log = hospitalLog(initialState(), START + 9 * DAY)
+  assert.equal(new Set(log.map((e) => e.id)).size, log.length)
+  for (const e of log) {
+    const who = doctorById(e.doctorId)
+    const patient = patientById(e.patientId)
+    assert.ok(isOnDuty(who, e.openedAt) && e.openedAt >= who.since, `${e.id} duty`)
+    assert.ok(e.openedAt >= patient.arrivedAt && (!patient.leftAt || e.openedAt <= patient.leftAt), `${e.id} stay`)
+  }
+  assert.equal(log.some((e) => e.doctorId === 'souki'), false, 'Dr Souki starts the demo without any access')
+  const live = hospitalLog(play([...opened]), START)
+  assert.equal(live[0].patientId, 'p-fatma')
+  assert.equal(live[0].closedAt, null)
 })

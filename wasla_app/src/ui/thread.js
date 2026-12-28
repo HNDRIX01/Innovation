@@ -1,9 +1,9 @@
 // The line drawing of Wasla. Every landmark is a relative path that starts and
 // ends on the ground, so the pieces chain into one continuous stroke.
 
-const merlons = (n, w, h, gap) => Array(n).fill(`v${-h}h${w}v${h}h${gap}`).join('')
-const pointed = (n, w, gap) => Array(n).fill(`v-6l${w / 2} ${-w / 2}l${w / 2} ${w / 2}v6h${gap}`).join('')
-const horseshoe = (x, chord, r, leg) => `M${x} 0v${-leg}a${r} ${r} 0 1 1 ${chord} 0v${leg}`
+export const merlons = (n, w, h, gap) => Array(n).fill(`v${-h}h${w}v${h}h${gap}`).join('')
+export const pointed = (n, w, gap) => Array(n).fill(`v-6l${w / 2} ${-w / 2}l${w / 2} ${w / 2}v6h${gap}`).join('')
+export const horseshoe = (x, chord, r, leg) => `M${x} 0v${-leg}a${r} ${r} 0 1 1 ${chord} 0v${leg}`
 
 export const LANDMARKS = {
   // The plastic bag, straight from the pitch.

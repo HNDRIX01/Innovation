@@ -1,7 +1,8 @@
 import {
-  DAY, DEFAULT_BOOKING, DEFAULT_SETTINGS, DOCTOR, EXAMS, GRANT_TTL,
+  CIN_LENGTH, DAY, DEFAULT_BOOKING, DEFAULT_SETTINGS, DOCTOR, EXAMS, GRANT_TTL,
   MAX_ATTEMPTS, PATIENT, REQUEST_TTL, START,
 } from './fixtures.js'
+import { OTHER_REVIEWS, REPLIES, SOUKI, doctorById } from './hospital.js'
 import { deliver } from './mailbox.js'
 
 // Pure rules of the prototype: (state, action, now) -> state.
@@ -22,9 +23,13 @@ export function initialState({ realNow, settings, viewer = null, route = '/' } =
     auditEvents: [],
     notes: [],
     reviews: [],
+    hospitalReviews: OTHER_REVIEWS,
+    suspended: [],
+    transmissions: {},
     settings: {
       medecin: { ...DEFAULT_SETTINGS.medecin, ...settings?.medecin },
       patiente: { ...DEFAULT_SETTINGS.patiente, ...settings?.patiente },
+      hopital: { ...DEFAULT_SETTINGS.hopital, ...settings?.hopital },
     },
     booking: DEFAULT_BOOKING,
     notice: null,
@@ -35,18 +40,18 @@ export function initialState({ realNow, settings, viewer = null, route = '/' } =
 export const clockNow = (state, realNow) =>
   START + (realNow - state.simulatedClock.origin) + state.simulatedClock.offset
 
-export function findPatient(state, raw) {
-  const id = String(raw).trim().toUpperCase().replace(/\s+/g, '')
-  return state.patients[/^\d{4}$/.test(id) ? `WAS-${id}` : id] ?? null
-}
+export const cinDigits = (raw) => String(raw).replace(/\D/g, '').slice(0, CIN_LENGTH)
+export const findPatient = (state, raw) => state.patients[cinDigits(raw)] ?? null
 
 export const isPending = (state) => state.pendingRequest?.status === 'pending'
 export const isEmergency = (grant) => grant?.kind === 'emergency'
 export const unreadCount = (state) => state.inbox.filter((m) => !m.read).length
 export const reviewOf = (state, eventId) => state.reviews.find((r) => r.eventId === eventId)
 export const notesOf = (state, eventId) => state.notes.filter((n) => n.eventId === eventId)
-export const canAdvanceDay = (state) =>
-  !state.activeGrant && state.reviews.some((r) => r.status === 'scheduled')
+export const isSuspended = (state) => state.suspended.includes(SOUKI)
+// Tomorrow brings the hospital's question to Dr Souki, or a colleague's answer.
+export const canAdvanceDay = (state) => !state.activeGrant &&
+  (state.reviews.some((r) => r.status === 'scheduled') || state.hospitalReviews.some((r) => r.status === 'requested'))
 
 const nextId = (state, prefix) => [`${prefix}${state.seq + 1}`, { ...state, seq: state.seq + 1 }]
 
@@ -119,6 +124,15 @@ export function expire(state, now) {
   return s
 }
 
+// A check lives in one of two lists: Dr Souki's, or the rest of the hospital.
+function changeReview(state, eventId, change) {
+  const edit = (list) => list.map((r) => (r.eventId === eventId ? { ...r, ...change } : r))
+  return { ...state, reviews: edit(state.reviews), hospitalReviews: edit(state.hospitalReviews) }
+}
+const anyReview = (state, eventId) => [...state.reviews, ...state.hospitalReviews].find((r) => r.eventId === eventId)
+// An access still open cannot be judged yet.
+const isOver = (state, eventId) => state.auditEvents.find((e) => e.id === eventId)?.closedAt !== null
+
 const endEverything = (state, now) => ({
   ...closeGrant(closeRequest(state, 'cancelled', now), 'signout', now),
   pendingRequest: null,
@@ -143,6 +157,7 @@ const HANDLERS = {
   SWITCH_ROLE: (s, { role }) => (s.currentViewer === role ? s : { ...s, currentViewer: role, notice: null }),
 
   LOOKUP(s, { query }, now) {
+    if (isSuspended(s)) return s
     const patient = findPatient(s, query)
     const base = patient ? s : { ...closeRequest(s, 'cancelled', now), pendingRequest: null }
     return { ...base, lookup: { query, patientId: patient?.id ?? null, confirmed: false } }
@@ -156,7 +171,7 @@ const HANDLERS = {
 
   SEND_CODE(s, { purpose, code }, now) {
     const resend = Boolean(s.pendingRequest)
-    if (s.currentViewer !== 'medecin' || s.activeGrant) return s
+    if (s.currentViewer !== 'medecin' || s.activeGrant || isSuspended(s)) return s
     if (!resend && !s.lookup?.confirmed) return s
     const [id, next] = nextId(closeRequest(s, 'replaced', now), 'r')
     const request = {
@@ -205,7 +220,7 @@ const HANDLERS = {
   },
 
   CONFIRM_EMERGENCY(s, { reason, justification }, now) {
-    const allowed = s.currentViewer === 'medecin' && !s.activeGrant &&
+    const allowed = s.currentViewer === 'medecin' && !s.activeGrant && !isSuspended(s) &&
       (s.lookup?.confirmed || s.pendingRequest) && reason && justification?.trim()
     if (!allowed) return s
     return openGrant(closeRequest(s, 'cancelled', now),
@@ -243,11 +258,14 @@ const HANDLERS = {
   ADVANCE_DAY(s, _, now) {
     if (!canAdvanceDay(s)) return s
     const later = now + DAY
+    const asked = s.reviews.some((r) => r.status === 'scheduled')
     const moved = expire({ ...s, simulatedClock: { ...s.simulatedClock, offset: s.simulatedClock.offset + DAY } }, later)
-    return {
+    return notify({
       ...moved,
       reviews: moved.reviews.map((r) => (r.status === 'scheduled' ? { ...r, status: 'requested', requestedAt: later } : r)),
-    }
+      hospitalReviews: moved.hospitalReviews.map((r) =>
+        (r.status === 'requested' ? { ...r, status: 'answered', answer: REPLIES[r.eventId], answeredAt: later } : r)),
+    }, asked ? 'Un jour a passé. L’établissement a écrit au Dr Souki.' : 'Un jour a passé. Le médecin a répondu à l’établissement.')
   },
 
   ANSWER_REVIEW(s, { eventId, text }, now) {
@@ -258,6 +276,49 @@ const HANDLERS = {
       reviews: s.reviews.map((r) => (r.eventId === eventId ? { ...r, status: 'answered', answer, answeredAt: now } : r)),
     }, 'Réponse envoyée à l’établissement.', 'done')
   },
+
+  // The medical office checks accesses opened without a code.
+  REQUEST_DETAILS(s, { eventId, question }, now) {
+    const text = question?.trim()
+    if (s.currentViewer !== 'hopital' || !text || !isOver(s, eventId) || anyReview(s, eventId)?.status !== 'scheduled') return s
+    return notify(changeReview(s, eventId, { status: 'requested', requestedAt: now, question: text, askedBy: 'hopital' }),
+      'Question envoyée au médecin.', 'done')
+  },
+
+  // Refusing a justification needs the doctor's answer and a written reason.
+  CLOSE_REVIEW(s, { eventId, verdict, comment }, now) {
+    const review = anyReview(s, eventId)
+    const text = comment?.trim() ?? ''
+    if (s.currentViewer !== 'hopital' || !review || !isOver(s, eventId)) return s
+    const allowed = verdict === 'justified'
+      ? ['scheduled', 'answered'].includes(review.status)
+      : verdict === 'unjustified' && review.status === 'answered' && text
+    if (!allowed) return s
+    const closed = changeReview(s, eventId, { status: 'closed', verdict, comment: text, closedAt: now })
+    const own = s.reviews.some((r) => r.eventId === eventId)
+    return notify(own ? sendMessage(closed, { kind: 'review', eventId, verdict }, now) : closed,
+      own ? 'Vérification terminée. Fatma en est informée.' : 'Vérification terminée.', 'done')
+  },
+
+  SUSPEND(s, { doctorId }, now) {
+    const doctor = doctorById(doctorId)
+    if (s.currentViewer !== 'hopital' || !doctor || s.suspended.includes(doctorId)) return s
+    const next = { ...s, suspended: [...s.suspended, doctorId] }
+    const cut = doctorId === SOUKI
+      ? { ...closeGrant(closeRequest(next, 'cancelled', now), 'suspended', now), pendingRequest: null, lookup: null }
+      : next
+    return notify(cut, `Habilitation suspendue. Le ${doctor.name} ne peut plus ouvrir de dossier.`, 'done')
+  },
+
+  REINSTATE(s, { doctorId }) {
+    if (s.currentViewer !== 'hopital' || !s.suspended.includes(doctorId)) return s
+    return notify({ ...s, suspended: s.suspended.filter((id) => id !== doctorId) }, 'Habilitation rétablie.', 'done')
+  },
+
+  // Progress of a code really sent by SMS or mail. Never holds the code or
+  // the full recipient.
+  TRANSMISSION: (s, { requestId, channel, to, status, error = null }) =>
+    ({ ...s, transmissions: { ...s.transmissions, [requestId]: { channel, to, status, error } } }),
 
   READ_MESSAGE: (s, { id }) =>
     (s.inbox.some((m) => m.id === id && !m.read)

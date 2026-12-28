@@ -285,7 +285,7 @@ textarea { resize: vertical; line-height: 1.45; }
 .code-input input[aria-invalid='true'] + div span { border-color: var(--red); }
 
 /* Dialogs */
-.dialog { width: min(31rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.625rem 1.75rem; border: 1.5px solid var(--ink); border-radius: 1rem; color: inherit; overflow: auto; }
+.dialog { margin: auto !important; width: min(31rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.625rem 1.75rem; border: 1.5px solid var(--ink); border-radius: 1rem; color: var(--ink); font-size: 1rem; font-weight: 400; text-align: left; overflow: auto; }
 .dialog-wide { width: min(38rem, calc(100vw - 2rem)); }
 .dialog::backdrop { background: rgb(18 44 70 / 0.55); }
 .dialog h2 { font-size: 1.375rem; margin-bottom: 0.75rem; }
@@ -479,7 +479,7 @@ blockquote footer { margin-top: 0.35rem; font-size: 0.8125rem; color: var(--mute
 .site-foot p { max-width: 60rem; }
 .site-foot .wordmark { font-size: 1.25rem; }
 
-/* Sign-in: two studded doors, after those of Sidi Bou Saïd */
+/* Sign-in: studded doors, after those of Sidi Bou Saïd */
 .signin main { text-align: center; padding-top: 2.25rem; }
 .signin main > p { margin-top: 0.4rem; color: var(--mute); }
 .doors { display: flex; justify-content: center; gap: 3.5rem; margin-top: 1.875rem; }

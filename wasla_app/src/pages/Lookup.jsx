@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Lock } from 'lucide-react'
-import { PATIENT, PURPOSES } from '../fixtures.js'
+import { CIN_LENGTH, PATIENT, PURPOSES } from '../fixtures.js'
+import { cinDigits, isSuspended } from '../rules.js'
 import { dispatch, navigate, sendCode, useStore } from '../store.js'
 import { Button, Choice } from '../ui/bits.jsx'
 import { PageHead } from '../ui/Shell.jsx'
@@ -11,9 +12,41 @@ export function PatientStrip({ patient, children }) {
     <div className="strip">
       <Lock size={20} aria-hidden="true" />
       <p><b>{patient.name}</b>{patient.age} ans · {patient.city}</p>
-      <p><span className="num">{patient.ins}</span>{patient.contact}</p>
+      <p><span className="num">{patient.cin}</span>{patient.contact}</p>
       {children}
     </div>
+  )
+}
+
+// The doctor types the number of the identity card: eight digits.
+export function CinField({ label, query, setQuery, onSearch, problem }) {
+  return (
+    <form className="focus lookup" onSubmit={(e) => { e.preventDefault(); onSearch(query) }}>
+      <label htmlFor="patient-cin">{label}</label>
+      <div>
+        <input id="patient-cin" value={query} inputMode="numeric" placeholder="8 chiffres" autoComplete="off" spellCheck="false"
+          aria-invalid={Boolean(problem)} aria-describedby="e-cin" onChange={(e) => setQuery(cinDigits(e.target.value))} />
+        <Button kind="primary" type="submit">Rechercher</Button>
+      </div>
+      <span className="error" id="e-cin" role="alert">{problem}</span>
+      <button type="button" className="link" onClick={() => { setQuery(PATIENT.id); document.getElementById('patient-cin').focus() }}>Utiliser le cas de Fatma</button>
+    </form>
+  )
+}
+
+function cinProblem(query) {
+  const missing = CIN_LENGTH - cinDigits(query).length
+  if (missing === CIN_LENGTH) return 'Saisissez les huit chiffres du CIN.'
+  if (missing > 0) return `Un CIN compte huit chiffres. Il en manque ${missing}.`
+  return 'Aucun patient trouvé avec ce CIN. Vérifiez les chiffres avec le patient, puis réessayez.'
+}
+
+export function SuspendedNotice() {
+  return (
+    <section className="focus focus-amber" aria-labelledby="suspended">
+      <h2 id="suspended">Votre habilitation est suspendue.</h2>
+      <p>L’établissement a fermé votre accès aux dossiers, urgences comprises. Contactez la direction médicale pour la rétablir.</p>
+    </section>
   )
 }
 
@@ -42,21 +75,13 @@ export function Lookup() {
     )
   }
 
-  const search = (e) => { e.preventDefault(); dispatch({ type: 'LOOKUP', query }) }
-  const unknown = lookup && !patient
+  if (isSuspended(state)) return <><PageHead title="Rechercher un patient" /><SuspendedNotice /></>
   return (
     <>
-      <PageHead title="Rechercher un patient">L’identifiant figure sur la carte Wasla du patient. Ce n’est pas le code à six chiffres.</PageHead>
+      <PageHead title="Rechercher un patient">Le CIN compte huit chiffres. Il figure sur la carte d’identité du patient.</PageHead>
       {!patient && (
-        <form className="focus lookup" onSubmit={search}>
-          <label htmlFor="patient-id">Identifiant du patient</label>
-          <div>
-            <input id="patient-id" value={query} placeholder="WAS-0000" autoComplete="off" spellCheck="false" aria-invalid={Boolean(unknown)} aria-describedby="e-id" onChange={(e) => setQuery(e.target.value)} />
-            <Button kind="primary" type="submit">Rechercher</Button>
-          </div>
-          <span className="error" id="e-id" role="alert">{unknown && 'Aucun patient trouvé. Vérifiez l’identifiant, puis réessayez.'}</span>
-          <button type="button" className="link" onClick={() => { setQuery(PATIENT.id); document.getElementById('patient-id').focus() }}>Utiliser le cas de Fatma</button>
-        </form>
+        <CinField label="CIN du patient" query={query} setQuery={setQuery} onSearch={(value) => dispatch({ type: 'LOOKUP', query: value })}
+          problem={lookup && cinProblem(lookup.query)} />
       )}
       {patient && (
         <>

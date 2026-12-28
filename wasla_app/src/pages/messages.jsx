@@ -8,6 +8,7 @@ export const subject = (message) => ({
   emergency: 'Accès d’urgence à votre dossier, sans code',
   note: 'Une note a été ajoutée à votre dossier',
   closed: 'Votre dossier est refermé',
+  review: 'L’accès d’urgence à votre dossier a été vérifié',
 }[message.kind])
 
 export const preview = (message) => ({
@@ -16,6 +17,7 @@ export const preview = (message) => ({
   emergency: 'L’établissement vérifiera cet accès.',
   note: 'Vous pouvez la lire dans « Mon dossier ».',
   closed: 'Plus personne ne consulte vos informations.',
+  review: 'L’établissement a examiné la justification du médecin.',
 }[message.kind])
 
 export const CODE_STATUS = {

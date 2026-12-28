@@ -11,16 +11,18 @@ const key = fmt({ year: 'numeric', month: '2-digit', day: '2-digit' })
 export const NB = '\u00a0'
 
 export const time = (t) => clock.format(t).replace(/^0/, '').replace(':', `${NB}h${NB}`)
-export const date = (t) => day.format(t)
-export const longDate = (t) => dayYear.format(t)
-export const weekDate = (t) => weekday.format(t)
-export const shortWeekDate = (t) => weekdayShort.format(t)
+// The first of the month is « 1er » in French, which Intl does not write.
+const first = (text) => text.replace(/(^| )1 (?=\p{L})/u, '$11er ')
+export const date = (t) => first(day.format(t))
+export const longDate = (t) => first(dayYear.format(t))
+export const weekDate = (t) => first(weekday.format(t))
+export const shortWeekDate = (t) => first(weekdayShort.format(t))
 
 // « aujourd’hui », « hier » or the date, always derived from the clock.
 export function relativeDay(t, now) {
   if (key.format(t) === key.format(now)) return 'aujourd’hui'
   if (key.format(t) === key.format(now - 86_400_000)) return 'hier'
-  return day.format(t)
+  return date(t)
 }
 
 export const stamp = (t, now) => `${relativeDay(t, now)}, ${time(t)}`
